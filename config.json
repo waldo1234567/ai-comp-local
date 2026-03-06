@@ -1,0 +1,82 @@
+{
+  "models": {
+    "classifier": {
+      "path": "D:/AI_Training/qwen-classifier-quanztized.gguf",
+      "n_gpu_layers": -1,
+      "n_ctx": 1024,
+      "temperature": 0,
+      "vram_mb": 900,
+      "description": "Intent classification (CHAT/SIMPLE/COMPLEX)"
+    },
+    "soul": {
+      "path": "D:/AI_Training/neuro_dpo_q4_k_m.gguf",
+      "n_gpu_layers": -1,
+      "n_ctx": 2048,
+      "temperature": 1.1,
+      "vram_mb": 1000,
+      "description": "Personality model (fine-tuned Neuro-sama)",
+      "stop_tokens": [
+        "<|user|>",
+        "<|system|>",
+        "\n\n\n"
+      ]
+    },
+    "planner": {
+      "path": "D:/AI_Training/qwen2.5-3b-instruct-q4_k_m.gguf",
+      "n_gpu_layers": -1,
+      "n_ctx": 4096,
+      "temperature": 0.2,
+      "vram_mb": 1500,
+      "description": "Multi-step workflow planning"
+    },
+    "librarian": {
+      "path": "D:/AI_Training/qwen2.5-3b-instruct-q4_k_m.gguf",
+      "n_gpu_layers": -1,
+      "n_ctx": 2048,
+      "temperature": 0.1,
+      "vram_mb": 2000,
+      "description": "Memory consolidation and summarization"
+    }
+  },
+  "personality": {
+    "traits": {
+      "chattiness": 0.7,
+      "curiosity": 0.8,
+      "sass_level": 0.9,
+      "helpfulness": 0.6,
+      "patience": 0.3
+    },
+    "proactive_config": {
+      "enabled": false,
+      "min_silence_seconds": 600,
+      "max_silence_seconds": 1800,
+      "check_interval_seconds": [
+        60,
+        120
+      ],
+      "respect_deep_work": true
+    },
+    "conversation": {
+      "max_followup_depth": 3,
+      "topic_retention_turns": 5
+    }
+  },
+  "memory": {
+    "db_path": "D:/AI_Training/test_neuro.db",
+    "vector_db_path": "D:/AI_Training/neuro_vector_db",
+    "knowledge_path": "D:/AI_Training/chroma_db",
+    "short_term_limit": 10,
+    "encoder_model": "all-MiniLM-L6-v2"
+  },
+  "tts": {
+    "enabled": false,
+    "model_path": "D:/AI_Training/piper_neuro_voice.onnx",
+    "sample_rate": 22050
+  },
+  "system": {
+    "debug_mode": true,
+    "log_conversations": true,
+    "auto_archive": true,
+    "archive_time": "00:00"
+  }
+}

@@ -1,0 +1,14 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+/unsloth_compiled_cache/
+__pycache__
+voices-v1.0.bin
+kokoro-v1.0.onnx
+graph/neuro_brain_map.gexf
+.env
